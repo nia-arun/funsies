@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nia's portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="canvas-target"></div>
+
+  <button id="glazeToggle" aria-label="Toggle Theme">
+    <div class="mode-icon-wrapper">
+      <span class="sun-icon">☀</span>
+      <span class="moon-icon">☽</span>
+    </div>
+  </button>
+
+  <main class="viewport">
+    <div class="content-portal">
+      
+      <div id="view-me" class="editorial-card active">
+        <h1 class="serif-title">
+          <span class="type-target" data-text="about me.">about me.</span>
+        </h1>
+        <p class="meta-text">I'm Nia. I'm in 9th grade and I'm mid at coding.</p> 
+        <p class="meta-text">I made this with blood, sweat, tears and Gemini.</p>
+      </div>
+
+      <div id="view-music" class="editorial-card">
+        <h2 class="serif-title">
+          <span class="type-target" data-text="music.">music.</span>
+        </h2>
+        <p class="meta-text">I love to sing and I know a bit of guitar. Here's my playlist if you want a glimpse of my music taste. P.S: I have different songs for different moods.</p>
+        <div class="spotify-container">
+          <iframe style="border-radius:12px" 
+            src="https://open.spotify.com/embed/playlist/6jQHTpa471ShfQc5L9WcMV?utm_source=generator&theme=0" 
+            width="100%" 
+            height="80" 
+            frameBorder="0" 
+            allowfullscreen="" 
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+            loading="lazy">
+           Bled
+          </iframe>
+        </div>
+      </div>
+
+      <div id="view-art" class="editorial-card">
+        <h2 class="serif-title">
+          <span class="type-target" data-text="art.">art.</span>
+        </h2>
+        <p class="meta-text">Not exactly a pro, but I love to draw and paint. I know the basics of pretty much every medium.</p>
+        
+        <div class="art-grid-container">
+          
+          <div class="art-studio-card">
+            <div class="art-image-frame">
+              <img src="assets/art1.jpg" alt="Mixed media" onerror="this.src='https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=150&auto=format&fit=crop';">
+            </div>
+            <div class="art-card-meta">
+              <span class="art-title">Mixed Media</span>
+              <span class="art-medium">Watercolor and ink</span>
+            </div>
+          </div>
+
+          <div class="art-studio-card">
+            <div class="art-image-frame">
+              <img src="assets/art2.jpg" alt="Contours" onerror="this.src='https://images.unsplash.com/photo-1580136579312-94651dfd596d?q=80&w=150&auto=format&fit=crop';">
+            </div>
+            <div class="art-card-meta">
+              <span class="art-title">Chalk</span>
+              <span class="art-medium">Soft pastels</span>
+            </div>
+          </div>
+
+          <div class="art-studio-card">
+            <div class="art-image-frame">
+              <img src="assets/art3.jpg" alt="Mixed media" onerror="this.src='https://images.unsplash.com/photo-1580136579312-94651dfd596d?q=80&w=150&auto=format&fit=crop';">
+            </div>
+            <div class="art-card-meta">
+              <span class="art-title">Mixed Media</span>
+              <span class="art-medium">Acrylic and ink</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="view-baking" class="editorial-card">
+        <h2 class="serif-title">
+          <span class="type-target" data-text="baking.">baking.</span>
+        </h2>
+        <p class="meta-text">I only like baking when I get the recipe right. I don't have much of a sweet tooth, so you'll find my family eating everything I bake.</p>
+      </div>
+
+      <div id="view-career" class="editorial-card">
+        <h2 class="serif-title">
+          <span class="type-target" data-text="my future.">my future.</span>
+        </h2>
+        <p class="meta-text">I'd like to pursue design in the future to help others. Not sure if they'd be easy to make irl though.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <nav class="rhode-hud nav-panel">
+    <button class="nav-btn active" onclick="switchSection('me', this)">me</button>
+    <button class="nav-btn" onclick="switchSection('music', this)">music</button>
+    <button class="nav-btn" onclick="switchSection('art', this)">art</button>
+    <button class="nav-btn" onclick="switchSection('baking', this)">baking</button>
+    <button class="nav-btn" onclick="switchSection('career', this)">career</button>
+  </nav>
+
+  <footer class="rhode-hud footer">
+    
+  
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <script src="app.js"></script>
+  <footer class="rhode-hud footer">
+    <div class="footer-left"></div>
+    
+    <div class="footer-contact">
+      <a href="mailto:niaarun4b@gmail.com" class="contact-link">email</a>
+      <span class="divider">•</span>
+      <a href="https://github.com/nia-arun" target="_blank" class="contact-link">github</a>
+      <span class="divider">•</span>
+      
+    </div>
+    
+    <div class="footer-right">Made in 2026</div>
+  </footer>
+</body>
+</html>

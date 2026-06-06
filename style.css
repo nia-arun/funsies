@@ -1,0 +1,355 @@
+:root {
+  /* ... your other variables ... */
+  --bg-color: #F4F1EA;   
+  --text-color: #33302B; 
+  --text-muted: #8E857C; /* Muted dark gray for light mode */
+}
+
+body.dark-mode {
+  --bg-color: #1A1917;   
+  --text-color: #F4F1EA; 
+  --text-muted: #A39B93; /* Lighter, highly legible canvas tracking gray for dark mode */
+}
+
+body.dark-mode {
+  --bg-color: #1A1917;
+  --text-color: #F4F1EA;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  user-select: none; 
+}
+
+body {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  font-family: var(--font-sans);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease !important;
+}
+
+#canvas-target { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  z-index: 1; 
+}
+
+.rhode-hud { 
+  position: fixed; 
+  z-index: 100;
+  font-size: 0.72rem; 
+  letter-spacing: 0.15em; 
+  text-transform: uppercase; 
+}
+
+.rhode-hud button,
+.rhode-hud a,
+.nav-panel button,
+.spotify-container,
+.art-grid-container {
+  pointer-events: auto !important; 
+}
+
+.footer { 
+  bottom: 0; 
+  left: 0; 
+  width: 100vw; 
+  padding: 40px 60px; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  color: var(--text-muted); 
+}
+
+/* --- THEME TOGGLE SWITCH STYLING --- */
+#glazeToggle {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  outline: none !important;
+  overflow: hidden;
+  position: fixed !important;
+  top: 40px !important;
+  left: 60px !important;
+  z-index: 200 !important;
+}
+
+.mode-icon-wrapper {
+  position: relative !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+#glazeToggle span {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 24px !important;
+  line-height: 30px !important;
+  text-align: center !important;
+  color: #33302B !important;
+  transition: transform 0.6s var(--fluid-curve), opacity 0.4s ease !important;
+}
+
+.sun-icon {
+  opacity: 1 !important;
+  transform: rotate(0deg) scale(1) !important;
+}
+.moon-icon {
+  opacity: 0 !important;
+  transform: rotate(-90deg) scale(0.5) !important;
+}
+
+body.dark-mode #glazeToggle span {
+  color: #F4F1EA !important;
+}
+body.dark-mode .sun-icon {
+  opacity: 0 !important;
+  transform: rotate(90deg) scale(0.5) !important;
+}
+body.dark-mode .moon-icon {
+  opacity: 1 !important;
+  transform: rotate(0deg) scale(1) !important;
+}
+
+/* --- NAVIGATION LAYOUT STYLES --- */
+.nav-panel { 
+  right: 60px; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  display: flex; 
+  flex-direction: column; 
+  gap: 24px; 
+  align-items: flex-end; 
+}
+
+.nav-btn { 
+  background: none; 
+  border: none; 
+  color: var(--text-muted); 
+  font-size: 0.75rem; 
+  cursor: pointer; 
+  text-transform: uppercase; 
+  letter-spacing: 0.05em; 
+  transition: color 0.4s var(--fluid-curve), transform 0.4s var(--fluid-curve);
+}
+.nav-btn:hover { 
+  color: var(--text-espresso); 
+  transform: translateX(-4px); 
+}
+
+.nav-btn.active { 
+  /* FIXED: Flips cleanly between espresso and cream based on the active background glaze */
+  color: var(--text-color) !important;
+  font-family: var(--font-serif); 
+  text-transform: lowercase; 
+  font-size: 1.45rem; 
+  letter-spacing: -0.01em;
+  transform: translateX(-4px);
+}
+
+/* --- CONTENT VIEWPORTS CONSTRAINTS --- */
+.viewport { 
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100vw; 
+  height: 100vh; 
+  display: flex; 
+  align-items: center; 
+  z-index: 5; 
+  pointer-events: none; 
+}
+
+.content-portal { 
+  position: relative; 
+  width: 100%; 
+  padding: 0 12%; 
+  z-index: 10; 
+}
+
+.editorial-card { 
+  position: absolute; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  width: 100%; 
+  max-width: 440px; 
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s var(--fluid-curve), visibility 0.5s; 
+  pointer-events: none; 
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+}
+
+.editorial-card.active { 
+  position: relative;
+  top: auto;
+  transform: none;
+  opacity: 1; 
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.serif-title { 
+  font-family: var(--font-serif); 
+  font-size: clamp(2.8rem, 6vw, 4.5rem); 
+  font-weight: 500; 
+  line-height: 1.05; 
+  letter-spacing: -0.02em; 
+  
+  /* FIXED: Changed from var(--text-espresso) to use your theme-switching variable */
+  color: var(--text-color) !important;
+  transition: color var(--transition-speed) var(--fluid-curve);
+}
+
+.meta-text { 
+  font-family: var(--font-sans);
+  font-size: 0.95rem; 
+  line-height: 1.65; 
+  
+  /* FIXED: Now updates smoothly to a softer gray in dark mode */
+  color: var(--text-muted); 
+  transition: color var(--transition-speed) var(--fluid-curve);
+}
+
+/* --- PLAYERS & CONTROLS GRIDS --- */
+.spotify-container {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 48px; 
+  pointer-events: auto;
+  background: #F4F1EA;
+  border-radius: 12px;
+  padding: 4px;
+  border: 1px solid rgba(139, 128, 113, 0.15);
+  box-shadow: 0 4px 20px rgba(139, 128, 113, 0.04);
+  opacity: 0.85;
+  transition: all 0.5s var(--fluid-curve);
+}
+.spotify-container:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: rgba(139, 128, 113, 0.3);
+}
+
+/* --- THE MINI ORIGINAL POLAROID GALERIE ROW --- */
+.art-grid-container {
+  display: flex !important;
+  flex-direction: row !important; 
+  gap: 12px !important;
+  width: 100vw !important;
+  max-width: 380px !important;
+  margin-top: 24px !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+}
+
+.art-studio-card {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 250px !important; 
+  width: 250px !important;
+  background: #F4F1EA !important;
+  border: 1px solid rgba(139, 128, 113, 0.2) !important;
+  border-radius: 4px !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+
+.art-image-frame {
+  width: 100% !important;
+  height: 100% !important; 
+  overflow: hidden !important;
+  border-radius: 2px !important;
+  background: #EAE3D8 !important; 
+}
+
+.art-image-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.art-card-meta {
+  margin-top: 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.art-title {
+  font-family: var(--font-sans) !important;
+  font-size: 0.6rem !important;
+  font-weight: 600 !important;
+  color: #33302B !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.art-medium {
+  font-family: var(--font-sans) !important;
+  font-size: 0.5rem !important;
+  color: #8B8071 !important;
+  margin-top: 1px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
+}
+
+.type-target::after {
+  content: '|';
+  margin-left: 4px;
+  color: var(--text-espresso);
+  opacity: 0.5;
+  animation: cursorBlink 0.8s steps(2, start) infinite;
+}
+@keyframes cursorBlink { to { visibility: hidden; } }
+/* ==========================================================================
+   CONTACT HOOK INTERACTIONS
+   ========================================================================== */
+.footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto !important; /* CRITICAL: Makes the links clickable over the 3D scene */
+}
+
+.contact-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
+}
+
+/* Elegant high-contrast lift when hovering over a contact detail */
+.contact-link:hover {
+  color: var(--text-color) !important;
+}
+
+.divider {
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-size: 0.6rem;
+}
+/* ==========================================================================
